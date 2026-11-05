@@ -24,6 +24,7 @@ For the current beginner prototype, run each triggered irrigation event for abou
 - Weekly water target: about 1 inch of applied water per week for the tomato bed.
 - Application-rate assumption: 0.45 gpm per 100 ft on a 30-inch bed, which Penn State's figure translates to about 5.8 hours (about 348 minutes) of total drip time per week to apply that 1 inch.
 - Event-frequency assumption: split the weekly total across about 3 irrigation events per week, spaced roughly every 2 to 3 days, rather than one long weekly run or daily light watering.
+- This 3-events-per-week assumption is what the recheck rule's 48-hour minimum inter-event interval protects; see [First Recheck Rule After A Tomato Drip-Irrigation Event](./first-recheck-rule-after-a-tomato-drip-irrigation-event.md).
 - Resulting runtime: 348 minutes divided by 3 events is about 116 minutes per event, rounded down to a simpler starter timer value of about 110 minutes per irrigation event.
 
 ## Why This Is A Reasonable First Rule

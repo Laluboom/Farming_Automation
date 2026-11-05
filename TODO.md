@@ -29,7 +29,7 @@ that is the only size of task this repo actually completes.
 
 ---
 
-## 1. `[QUICK WIN ~15min]` Cap irrigation frequency — the sources already decided it for you
+## 1. `[DONE 2026-11-05]` Cap irrigation frequency — the sources already decided it for you
 
 **The defect (verified this review).** The 110-minute runtime was derived assuming exactly
 3 events per week: `wiki/pages/first-runtime-rule-for-outdoor-tomato-drip-irrigation.md:26`

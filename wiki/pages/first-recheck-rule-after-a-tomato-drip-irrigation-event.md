@@ -27,6 +27,7 @@ For the current beginner tomato prototype, use the next day as the first decisio
 - Recheck the 6-inch sensor the next day, at about the same daily time each day.
 - If the sensor is still wetter than the 25 to 30 centibar trigger, do not irrigate and continue daily checks.
 - If the sensor has dried back to about 25 to 30 centibars and the rain-delay rule does not block watering, allow the next irrigation run.
+- Regardless of sensor reading, do not allow the next irrigation run less than 48 hours after the previous one; this floor keeps event frequency within the roughly-every-2-to-3-days spacing the runtime rule assumes.
 
 ## Why This Is A Reasonable First Rule
 
