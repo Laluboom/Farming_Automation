@@ -1,73 +1,66 @@
-# Daily review — Farming_Automation (2026-10-09)
-
-**Verdict: PARK.** Changed from the 2026-09-23 review's REVIVE, deliberately.
+# Farming_Automation — review brief, 2026-11-05
 
 ## What I looked at
 
-All ten wiki pages end to end (not skimmed — the numbers in them are the whole point),
-`main_question.md`, both `last_run.json` files, the research agent's final report and the
-run log for 2026-06-10, the `light_pest_control` scaffold, and the full git history. No
-browser check: there is no frontend, and no code at all.
+All ten wiki decision pages in full, both `main_question.md` files, the research agent's
+`latest_report.md` and `research_reports/last_run.json`, the wiki index and conventions,
+`light_pest_control/`, and the git history. No browser check — there is no web app here,
+and no code of any kind. The repo is 33 tracked files: 30 markdown, 2 JSON, one PDF.
 
-## The thing worth knowing
+I re-derived the previous review's central claim rather than inheriting it, and
+re-checked every line citation. Several had drifted by a line or two.
 
-**The specification as written can over-water the bed by 2.2x, and I can show the
-arithmetic from the repo's own numbers.**
+## What I found
 
-The 110-minute runtime is not a free-standing value. It was derived by assuming exactly
-three irrigation events per week — `first-runtime-rule-...:26` says "about 3 irrigation
-events per week, spaced roughly every 2 to 3 days" — and dividing Penn State's weekly
-figure by three. The 1-inch-per-week target only holds at that frequency.
+**The 2.2x over-watering defect is real and still open.** The 110-minute runtime was
+derived by splitting a 1-inch weekly target across "about 3 irrigation events per week"
+(`first-runtime-rule-...:26`). But the recheck rule rechecks the next day (`:27`) and
+permits a full run then if the sensor has dried to 25–30 cb (`:29`). Using the page's own
+Penn State figure of 348 min per inch, each event applies 0.316 in — so 7 events/week is
+2.21 in against a 1 in/week target. Nothing anywhere caps frequency or weekly volume.
 
-But nothing enforces it, and the recheck rule contradicts it outright:
-`first-recheck-rule-...:27-29` permits another full 110-minute run **the next day** if the
-6-inch sensor has dried back to 25–30 cb. On a 30-inch bed in hot weather that is
-plausible daily. Using the runtime page's own figure of 348 minutes of drip time per inch,
-each event is 0.316 in, so:
+**But it does not need an hour of research, which is the useful new thing.** Previous
+reviews framed the fix as "author a new sourced page choosing between a minimum interval,
+a rolling cap, or a shorter runtime." That framing is why it never happened. The answer
+is already on the pages: `first-runtime-rule-...:26` wants events "every 2 to 3 days" and
+`first-recheck-rule-...:40` says soils need "about 1 to 2 days to drain back toward field
+capacity." The intersection is ≥48 hours. Writing that down reconciles two existing
+sourced figures — it invents nothing. That is a 15-minute edit, so it is now the quick win.
 
-- 3 events/week → 0.95 in (on target)
-- 7 events/week → **2.21 in** (2.2x target)
+**The research did not finish, and `REFERENCE.md` was covering that up.** It claimed the
+agent "stopped with every number chosen." Not so:
+`research_reports/last_run.json:14` names an exact next step never taken — define the
+daily log schema — and `first-logging-boundary-...:47-49` lists four open sub-decisions.
+The logging page settled *what* to record but never the columns. So the replay harness
+everyone keeps proposing is blocked on two undefined things, not one: the interval and the
+CSV schema. I have corrected `REFERENCE.md` and made the schema its own task.
 
-Two pages disagree about whether back-to-back daily runs are legal, and no page anywhere
-caps weekly volume. This is also the reason the control function keeps not getting
-written: it needs a `TOO_SOON` branch, and **no page defines what interval is too soon.**
-Writing the code first would mean inventing that constant in Python and letting the
-research inherit it backwards. That is task 1, and it is a one-hour wiki page.
+**The completion pattern is now unambiguous.** Only ~15-minute markdown tasks ever get
+done here. The 2026-10-09 review's task 1 is untouched 27 days on, while its 15-minute
+`INDEX.md` fix shipped at 07:55 that same morning. The 2026-09-23 review had the identical
+shape: task 1 ("write the first code") untouched, both doc chores done within hours. The
+repo has been inert since 2026-10-09, and this review itself ran 17 days past its
+scheduled date.
 
-## Why PARK and not REVIVE again
+## What I am proposing
 
-The last review ranked "write `irrigation_rule.py`" first. Sixteen days on it is
-untouched — while both 15-minute markdown chores from the same list were done within
-hours of the review, in `4c6af52` and `1f2ba6a`. That is a revealed preference worth
-reading honestly: the blocker was never a missing function.
+**Verdict: PARK, re-affirmed.** Nothing has changed to justify REVIVE — no bed, no sensor,
+no commits. It is not RETIRE either: ten extension-service-sourced pages on tomato drip
+scheduling are genuinely good work that will say the same thing next season. The gate is
+physical, and it is honest to say so for a third time.
 
-What this research specifies is physical. A 30-inch raised bed, Toro tape at 10 mil, a
-tension sensor buried at 6 inches. There is no software-only version of this that is more
-than a calculator for numbers already written down in markdown. The research agent
-stopped on 2026-06-16 having chosen every value — it finished, it didn't stall.
+What I changed is the shape of the list, not the verdict. The frequency fix is now the
+quick win rather than an hour-long design task, because the sources already decided it and
+because 15 minutes is demonstrably the only size this repo completes. Below it: the
+one-page `PROTOTYPE_SPEC.md` build sheet (still the right call, more so under PARK), the
+new log-schema task, and the `light_pest_control/` split.
 
-Not RETIRE, though, and I want to be clear about that: ten pages sourced to Penn State,
-Utah State, Oregon State, Missouri and UF IFAS, converging on an actionable shopping list
-and control rules, is a real artifact. It cost nothing to keep and it doesn't rot —
-extension-service agronomy will say the same thing next season. The restart condition is
-one sentence: **you own a bed and a tension sensor.** I put that at the top of
-`REFERENCE.md` so it is the first thing a future reader sees.
+On that last one — it has been offered as a two-way choice twice and neither option was
+taken, so I am recommending one outright: **split it into its own repo.** Unlike
+irrigation it has a cheap bench prototype (an LED, a jar, flour beetles — its own
+`main_question.md:53` asks exactly that), so it is not gated on owning a garden and should
+not be parked behind one. Leaving it here gives this repo two unstarted fronts instead of
+one parked one, which is how both end up looking dead.
 
-## What I'm proposing
-
-Leave-it-correct work, not a build-out. Task 1 is the frequency fix above — cheap now,
-expensive to rediscover from dead tomatoes. The quick win is the two wrong lines in
-`light_pest_control/wiki/INDEX.md` (pre-rename folder name, empty bullet), flagged last
-review and still there. Then the `PROTOTYPE_SPEC.md` one-pager, which matters *more* under
-PARK since re-entry cost is what decides whether a parked repo ever gets picked up. Then
-deciding `light_pest_control`'s fate — it's a second unstarted front, 83% of the repo by
-bytes, and arguably the more interesting question with a far cheaper bench prototype.
-
-The control function stays on the list as item 5, demoted and explicitly blocked on task
-1, reframed as a season-replay harness that reports weekly applied inches — which would
-have caught the 2.2x defect mechanically instead of by hand.
-
-Also worth noting: the previous review's three doc defects are genuinely fixed. All ten
-index links resolve, the runtime page exists with its derivation rebuilt, and the 12-mil
-wall-thickness contradiction is gone. `REFERENCE.md` was still listing all three as open;
-I rewrote it.
+The `decide()` function stays last and explicitly blocked. It has been proposed three times
+now; ranking it first again would just be the fourth.
