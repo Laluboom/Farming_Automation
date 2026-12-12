@@ -1,174 +1,188 @@
 # TODO — Farming_Automation
 
-Verdict from the 2026-11-05 review: **PARK**, unchanged and for the same reason. The
-research is real and sourced; what it specifies is *physical* — a raised bed, drip tape, a
-tension sensor in the ground — and none of that exists. Until it does there is no
-automation to write.
+Verdict from the 2026-12-12 review: **PARK**, third consecutive time. The gate has not
+moved and cannot move from inside this repo: what the research specifies is *physical* — a
+raised bed, drip tape, a soil-water-tension sensor in the ground. None of it exists.
 
 **What would have to be true to restart:** you own a tomato bed and a soil-water-tension
-sensor (Watermark + reader, or a tensiometer) and have planted a row. That is the only
-gate. The research does not rot in the meantime; Penn State and Utah State agronomy will
-say the same thing next season.
+sensor (Watermark + reader, or a tensiometer) and have planted a row. It is December.
+Northern-hemisphere tomato planting is ~May. The gate cannot open for roughly five months.
 
-## What this review changed, and why
+## The thing this review actually changed
 
-Two cycles of evidence now say the same thing: **only ~15-minute markdown tasks ever get
-done here.**
+**`next_review` is set to 2027-04-06, not ten days out.** This is a deliberate deviation
+from the daily routine's default, and it is the most useful output of this review.
 
-- 2026-09-23 review: task 1 was "write the first code" — untouched. Its two 15-minute doc
-  chores both shipped within hours (`4c6af52`, `1f2ba6a`).
-- 2026-10-09 review: task 1 was the frequency defect below — untouched. Its 15-minute
-  `INDEX.md` fix shipped the same morning (`2a504b6`, 07:55).
-- Nothing has been committed since 2026-10-09. The review itself ran 17 days late.
+Three cycles of evidence say the same thing, and the third is the clearest:
 
-So the frequency defect has now been ranked #1 twice and skipped twice. The problem was
-the framing: it was written as "research and author a new sourced wiki page choosing
-between three options," which is an hour of real thinking. It does not need to be. The
-answer is already sitting in the two pages — see item 1. It is now the quick win, because
-that is the only size of task this repo actually completes.
+| Review | Ranked #1 | Outcome | The 15-min doc chore |
+|---|---|---|---|
+| 2026-09-23 | "write the first code" | untouched | both shipped same day (`4c6af52`, `1f2ba6a`) |
+| 2026-10-09 | frequency defect | untouched | shipped 07:55 same morning (`2a504b6`) |
+| 2026-11-05 | frequency defect (as quick win) | **shipped** (`8a101e6`) | it *was* the quick win |
+
+On 2026-11-05 the review committed at 07:34 and the doer committed at 07:55 — 21 minutes.
+Then **nothing for 37 days.** The pattern is not "tasks get skipped"; it is narrower and
+worse: *this repo completes exactly one ~15-minute markdown chore per review cycle, and
+the review cycle is what generates the chore.* The loop is feeding itself. Reviewing a
+parked, hardware-gated repo every ten days manufactures the churn it then reports on.
+
+So: park it properly. The research does not rot — Penn State and Utah State agronomy will
+say the same thing in April. Revisit when buying hardware is actually plausible. If you
+want it back in rotation sooner, change one field in `last_run.json`.
+
+## What this review found
+
+The repo is far more finished than it looks, and that is a measurable defect.
+
+Nine wiki pages carry a `## What Still Needs To Be Chosen` section. **27 of their 36
+bullets are already answered elsewhere in the repo.** The 9 live ones collapse to **two**
+real questions. A reader re-entering in April sees 36 open items and concludes the research
+is 40% done; it is closer to 95% done. That gap is the entire re-entry cost, and items 1–3
+below close it.
+
+Dropped this review: the `decide()` + season-replay harness, ranked on all three previous
+lists and never touched. Its stated justification was that it would have caught the
+frequency defect mechanically — that defect was fixed by hand in `8a101e6`. Writing a
+replay harness for rules you cannot field-test for five months, after declining to three
+times, is padding. If hardware arrives, re-add it then.
 
 ---
 
-## 1. `[DONE 2026-11-05]` Cap irrigation frequency — the sources already decided it for you
+## 1. `[QUICK WIN ~15min]` `[DOCS]` Delete the five fully-dead "What Still Needs To Be Chosen" sections
 
-**The defect (verified this review).** The 110-minute runtime was derived assuming exactly
-3 events per week: `wiki/pages/first-runtime-rule-for-outdoor-tomato-drip-irrigation.md:26`
-splits the weekly total "across about 3 irrigation events per week, spaced roughly every 2
-to 3 days." The 1-inch weekly target only holds at that frequency.
+Five pages have sections in which **every single bullet is already answered.** No judgment
+required — delete the heading and its bullets, or replace each with a one-line pointer to
+`wiki/INDEX.md`. Verified bullet by bullet this review:
 
-Nothing enforces it, and the recheck rule contradicts it.
-`wiki/pages/first-recheck-rule-after-a-tomato-drip-irrigation-event.md:27` rechecks the
-next day, and `:29` permits a full run then if the sensor has dried to 25–30 cb. On a
-30-inch bed in hot weather that is plausible daily.
-
-Using the page's own Penn State figure — 348 min of drip time per inch
-(`first-runtime-rule-...:25`) — each 110-min event applies **0.316 in**:
-
-| Events/week | Water applied | vs. 1 in/week target |
+| Page | Lines | Why every bullet is dead |
 |---|---|---|
-| 3 (as derived) | 0.95 in | on target |
-| 5 | 1.58 in | 1.6x |
-| 7 (what the rules allow) | **2.21 in** | **2.2x** |
+| `minimum-inputs-irrigation-prototype.md` | 51–56 | crop → tomato; growing area → `canonical-bed-layout-...:27,28`; threshold → `first-threshold-...:30`; "meaningful rain" → `first-threshold-...:31` |
+| `first-runtime-rule-for-outdoor-tomato-drip-irrigation.md` | 44–49 | recheck rule → `first-recheck-rule-...:26-30`; tape spec → `first-drip-tape-specification-...:27-30`; bed layout → `canonical-bed-layout-...:27-34`; logging → `first-logging-boundary-...:26-29` |
+| `first-recheck-rule-after-a-tomato-drip-irrigation-event.md` | 45–50 | tape spec, bed layout, logging as above; second deeper sensor → `first-sensor-depth-...:30` |
+| `first-drip-tape-specification-for-outdoor-tomato-irrigation-prototype.md` | 47–51 | bed layout, logging, second sensor as above |
+| `first-wall-thickness-for-outdoor-tomato-drip-tape-prototype.md` | 43–48 | bed layout, logging, second sensor as above; "one exact forecast threshold" → `first-threshold-...:31` |
 
-**Why this is 15 minutes and not an hour.** You do not have to *decide* the interval —
-both pages already point at the same number:
+The second-sensor bullet is the one worth noticing: it appears as open on four separate
+pages, but `first-sensor-depth-for-outdoor-tomato-irrigation.md:30` already answers it
+outright — *"Expansion path: add a second sensor at about 18 to 24 inches once the
+single-sensor prototype works."* Decided: later upgrade, not version one.
 
-- `first-runtime-rule-...:26` — events "spaced roughly every 2 to 3 days"
-- `first-recheck-rule-...:40` — soils need "about 1 to 2 days to drain back toward field
-  capacity"
-
-The intersection is **≥48 hours**. Writing that down is *reconciling two existing sourced
-figures*, not inventing a new constant. No new research, no new page required.
-
-The edit: add a minimum-48-hour inter-event interval as a bullet in the First Prototype
-Rule block at `first-recheck-rule-...:26-29`, and a one-line back-reference at
-`first-runtime-rule-...:26` noting the interval is what protects its 3-events/week
-assumption. A 48 h floor caps the week at ~3.5 events ≈ 1.11 in — within sight of target.
-
-**Why it matters:** it is the only substantive defect left in the research, it is the thing
-blocking item 5, and it is much cheaper to fix now than to rediscover from dead tomatoes.
+**Why it matters:** fifteen mechanical minutes removes 19 of the 36 phantom open items.
+Highest value per minute in the repo, and it is the one task size this repo demonstrably
+completes.
 
 ---
 
-## 2. [DOCS] Write `PROTOTYPE_SPEC.md` — the page that makes a future pickup cheap
+## 2. `[DESIGN]` Settle the mulch choice — the only substantive thing still genuinely open
 
-Carried, and *more* right under PARK: if this sits a season, what decides whether it gets
-picked up is whether you can re-enter it in five minutes instead of re-reading 640 lines
+**New this review.** `first-threshold-for-outdoor-tomato-irrigation.md:29` fixes surface
+condition as *"bare ground or water-permeable mulch, so rainfall still matters."* That is
+two options, not one — and **line 52 of the same file still lists the mulch choice as
+undecided.** One page contradicting itself 23 lines apart.
+`first-sensor-depth-...:50` and `canonical-bed-layout-...:54` repeat the open version.
+
+This is not mere staleness, because two live rules hang off it:
+
+- `first-threshold-...:22` records Penn State's finding that **under plastic mulch, weekly
+  irrigation must be applied regardless of rain** — much of the rainfall never reaches the
+  root zone. The 0.25 in rain-delay rule at `:31` is therefore *invalid* under plastic
+  mulch, not merely tuned differently.
+- `canonical-bed-layout-...:55` explicitly makes the 0.25 in cutoff provisional "once a
+  mulch choice is fixed."
+
+So the rain-delay rule — one of only four control rules in the whole prototype — rests on
+an unmade decision. Scope: narrow `:29` to **one** surface condition, state plainly that
+the plastic-mulch branch is out of scope for version one and why (it breaks the rain-delay
+rule), and resolve `canonical-bed-layout-...:55` either way. The sources already on the
+page contain the reasoning; this is reconciliation, not new research. ~30 min.
+
+**Why it matters:** it also decides a line item on the buy list in item 3 — straw costs
+money, bare ground does not.
+
+---
+
+## 3. `[DOCS]` Write `PROTOTYPE_SPEC.md` — the page that makes an April pickup cheap
+
+Carried from 2026-09-23 and 2026-10-09, and under a five-month park it is the task with the
+highest expected value on this list. If you re-enter this in spring, what decides whether
+it goes anywhere is whether re-entry costs five minutes or an hour of reading 640 lines
 across ten files.
 
-Every number is settled, just smeared out. All line cites below re-verified this review:
+Every number is settled, just smeared. All cites below re-verified this review:
 
-- bed 30 in raised, one trellised row, plants 18–24 in apart, beds on 4-ft centers, tape
-  ~2 in off the plant line (`canonical-bed-layout-...:28,30,31,33`)
-- 5/8 in drip tape, 12 in emitter spacing, ~0.45 gpm/100 ft
-  (`first-drip-tape-specification-...:28,29,30`), 10 mil wall
-  (`first-wall-thickness-...:26`)
-- one tension sensor at 6 in (`first-sensor-depth-...:29`)
-- irrigate at 25–30 cb (`first-threshold-...:30`) for 110 min (`first-runtime-rule-...:27`)
-- skip if ≥0.25 in rain forecast within 24 h (`first-threshold-...:31`)
-- recheck next day at a fixed time, never off the post-run reading
-  (`first-recheck-rule-...:26,27`)
-- log daily reading, each runtime event, rainfall, rain-delay flag
+- bed: raised, ~30 in wide, one trellised row, plants 18–24 in apart, beds on 4-ft centers,
+  one 5/8 in tape line ~2 in off the plant line
+  (`canonical-bed-layout-...:27,28,29,30,31,32,33,34`)
+- tape: Toro Aqua-Traxx or equivalent, 5/8 in ID, 12 in emitter spacing, ~0.45 gpm/100 ft
+  (`first-drip-tape-specification-...:27,28,29,30`), 10 mil wall (`first-wall-thickness-...:26`)
+- sensing: one tension sensor at 6 in (`first-sensor-depth-...:29`); second sensor at
+  18–24 in is explicitly a later upgrade (`:30`)
+- trigger: irrigate at 25–30 cb (`first-threshold-...:30`), run 110 min (`first-runtime-rule-...:28`)
+- rain delay: skip if ≥0.25 in forecast within 24 h (`first-threshold-...:31`)
+- recheck: next day at a fixed time, never off the post-run reading, and **never sooner than
+  48 h after the previous event** (`first-recheck-rule-...:26,27,30`)
+- water budget: 1 in/week target, 348 min of drip time per inch, ~3 events/week
+  (`first-runtime-rule-...:24,25,26`)
+- log: daily reading, each runtime event, rainfall, rain-delay flag — fields still undefined
   (`first-logging-boundary-...:26-29`)
 
-Split it into **"what to buy"** and **"the control rules."** The buy list *is* the gate on
-this project — make it a shopping list you could act on in one trip. Fold in whatever
-item 1 settles about frequency.
+Split it into **"what to buy"** and **"the control rules."** The buy list *is* the gate —
+make it a shopping list you could act on in one trip. Fold in item 2's mulch answer.
 
-Keep the ten pages as the sourced derivations; this is an index, not a replacement.
+Do the finer half of the prune in the same pass: the remaining four pages
+(`first-sensor-depth-...:46-51`, `first-threshold-...:47-52`,
+`canonical-bed-layout-...:50-55`, `first-logging-boundary-...:45-50`) each keep one or two
+live bullets, so they need reading rather than deleting. Then record the surviving open
+questions — after item 2, just the log schema — in one place in `wiki/INDEX.md`.
 
----
-
-## 3. [DESIGN] Define the daily log schema — the research's own un-taken next step
-
-**New this review.** `REFERENCE.md` has been claiming the research "stopped with every
-number chosen." That is not true, and it hid a real loose end.
-
-`research_reports/last_run.json:14` records the agent's own exact next baby step, never
-taken: *"Define the smallest concrete daily log schema for version one, including field
-names for sensor reading, irrigation runtime, rainfall, and rain-delay status."*
-`wiki/pages/first-logging-boundary-for-beginner-tomato-irrigation-prototype.md:47` lists
-"One exact field list and file format for the daily log" as still open. The logging page
-decided *what* to record (`:26-29`) but never *in what columns*.
-
-So the research stopped mid-stride on its eleventh decision, not at a clean finish.
-
-Scope: one short wiki page in the house format fixing a CSV header — date, tension_cb,
-rain_in, rain_source, irrigated, runtime_min, delay_flag or similar — plus the two open
-sub-decisions at `first-logging-boundary-...:48-49`: whether the rain field stores measured
-or forecast rainfall (or both), and whether runtime is also converted to applied inches.
-
-**Why it matters:** item 5's replay harness eats a `season.csv`, and nothing in the repo
-says what its columns are. Without this, item 5 is blocked on *two* undefined things, not
-one. Settling it is also the cheapest way to finish the research thread honestly rather
-than leaving it dangling.
+Keep the ten pages as the sourced derivations; this is an index, not a replacement. ~1 h.
 
 ---
 
-## 4. [DESIGN] Split `light_pest_control/` out — carried twice, now just decide it
+## 4. `[DESIGN]` Define the daily log schema — the research's own un-taken next step
 
-Carried from 2026-09-23 and 2026-10-09, untouched both times. It is 59 lines of genuinely
-good sub-questions (`light_pest_control/main_question.md`), a 996 KB source PDF (Hori et
-al. on lethal short-wavelength light), and a wiki whose `INDEX.md` now correctly says it
-has no pages. That PDF is ~83% of the repo's bytes.
+Carried from 2026-11-05, untouched. `research_reports/last_run.json:14` records the research
+agent's exact next baby step, never taken: *"Define the smallest concrete daily log schema
+for version one, including field names for sensor reading, irrigation runtime, rainfall, and
+rain-delay status."* The logging page decided *what* to record
+(`first-logging-boundary-...:26-29`) but never in what columns — so the research stopped
+mid-stride on its eleventh decision, not at a clean finish.
 
-Previous reviews offered two options and got neither. **The recommendation is: split it
-into its own `04_early_stage_and_ideas` repo.** The reasons:
+After items 1–3, this is the **only** genuinely open question left in the repo. All four
+bullets at `first-logging-boundary-...:47-50` are live:
 
-- Zero overlap with tomato drip scheduling beyond the word "farming" — different physics,
-  hardware, and literature.
-- Unlike irrigation, it has a **cheap bench prototype**: an LED, a jar, and some flour
-  beetles. `main_question.md:53` already asks exactly that. It is not gated on owning a
-  garden, so it does not belong behind an irrigation PARK.
-- Keeping it here means this repo has two unstarted fronts instead of one parked one,
-  which is how both end up looking dead.
+- the exact field list and file format (`:47`) — e.g. a CSV header
+  `date, tension_cb, rain_in, rain_source, irrigated, runtime_min, delay_flag`
+- measured vs forecast rainfall, or both (`:48`)
+- whether runtime is also converted to applied inches (`:49`) — note 348 min/in from
+  `first-runtime-rule-...:25` makes this a one-line derivation
+- text log vs spreadsheet vs app screen (`:50`)
 
-Then record the move in `REFERENCE.md` and drop the section describing it.
+One short wiki page in the house format. **Why it matters:** it is cheap, it closes the
+research thread honestly instead of leaving it dangling, and it is the last thing that can
+be decided without owning hardware. Ranked below item 3 only because nothing consumes the
+schema yet.
 
 ---
 
-## 5. [IMPROVEMENT] `decide()` plus a season-replay harness — blocked on items 1 and 3
+## 5. `[CHORE]` `light_pest_control/` — move it by hand or strike it from this list
 
-**Do not start before 1 and 3.** This was task 1 on the 2026-09-23 list and task 5 on the
-2026-10-09 list and has never been touched. It is ranked last deliberately, not forgotten.
+Carried by all three previous reviews and never acted on. Worth being honest about why:
+**the agent loop structurally cannot do it.** The reviewer may not touch git state and the
+doer works in markdown; splitting a folder into its own repo needs `git mv` + `gh repo
+create`. Listing it a fourth time will not change that.
 
-The case for doing it without owning a sensor: a pure function plus a replay harness would
-*prove* the rules are self-consistent before you spend money on tape and a tensiometer.
-Feed it a synthetic season — a daily tension curve plus rainfall — and have it report total
-applied inches per week. That would have caught item 1's defect mechanically instead of by
-hand, twice.
+What it is: 59 lines of good sub-questions (`light_pest_control/main_question.md`), a 996 KB
+source PDF (Hori et al. on lethal short-wavelength light), and a wiki that correctly says it
+has no pages. The PDF is ~83% of the repo's bytes.
 
-```
-decide(tension_cb, forecast_rain_in_24h, hours_since_last_irrigation) -> Decision
-```
+The case for splitting it out stands: zero overlap with tomato drip scheduling beyond the
+word "farming" — different physics, hardware, and literature — and unlike irrigation it has
+a **cheap bench prototype** (an LED, a jar, some flour beetles;
+`light_pest_control/main_question.md:53` asks exactly that). It is not gated on owning a
+garden, so it should not sit behind a five-month irrigation park. Note that
+`_INDEX.md:86` still refers to it by its pre-rename name `light_effects_on_insects`.
 
-returning one of `IRRIGATE_110_MIN`, `RAIN_DELAY`, `HOLD_WET`, `TOO_SOON`.
-
-Every constant is decided — cite the page in a comment, do not re-derive. The branch order
-is already prose at `wiki/pages/minimum-inputs-irrigation-prototype.md:35-37`; transcribe
-it. `TOO_SOON` uses the interval item 1 settles; the CSV columns come from item 3.
-
-"Working" means: `python irrigation_rule.py --replay season.csv` prints weekly applied
-inches and flags any week over the cap. A CLI that prints one decision for one hand-typed
-reading is not worth the file — that is a calculator, and the numbers are already written
-down.
+So: **ten minutes by hand, or delete this item.** Either is fine; carrying it a fourth time
+is not.
