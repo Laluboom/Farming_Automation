@@ -50,10 +50,7 @@ Use this as a first yes-or-no rule:
 
 ## What Still Needs To Be Chosen
 
-- One crop.
-- One growing area.
-- One soil moisture threshold or sensor target for that crop and soil.
-- One definition of how much forecast rain is enough to delay watering.
+All inputs this page flagged as open are now decided; see [wiki/INDEX.md](../INDEX.md) for the current state of the full decision set.
 
 ## Evidence Used
 

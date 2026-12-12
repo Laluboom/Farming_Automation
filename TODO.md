@@ -49,7 +49,7 @@ times, is padding. If hardware arrives, re-add it then.
 
 ---
 
-## 1. `[QUICK WIN ~15min]` `[DOCS]` Delete the five fully-dead "What Still Needs To Be Chosen" sections
+## 1. `[DONE 2026-12-12]` `[DOCS]` Delete the five fully-dead "What Still Needs To Be Chosen" sections
 
 Five pages have sections in which **every single bullet is already answered.** No judgment
 required — delete the heading and its bullets, or replace each with a one-line pointer to

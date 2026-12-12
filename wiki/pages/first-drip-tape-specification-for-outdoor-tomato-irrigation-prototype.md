@@ -46,9 +46,7 @@ For the current beginner prototype, use one concrete starter tape specification:
 
 ## What Still Needs To Be Chosen
 
-- One canonical tomato bed layout such as raised bed or flat field row
-- Whether the first hardware build should store only daily sensor readings or also each irrigation runtime and rainfall adjustment
-- Whether a second deeper sensor should remain a later upgrade or become part of version one
+All inputs this page flagged as open are now decided; see [wiki/INDEX.md](../INDEX.md) for the current state of the full decision set.
 
 ## Evidence Used
 

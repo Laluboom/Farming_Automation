@@ -43,10 +43,7 @@ For the current beginner prototype, run each triggered irrigation event for abou
 
 ## What Still Needs To Be Chosen
 
-- One rule for when to recheck the sensor after this irrigation event
-- One exact drip tape specification instead of the assumed example flow rate
-- One canonical tomato bed layout such as raised bed or flat field row
-- Whether the first build should log only daily sensor readings or also each irrigation runtime and rainfall adjustment
+All inputs this page flagged as open are now decided; see [wiki/INDEX.md](../INDEX.md) for the current state of the full decision set.
 
 ## Evidence Used
 

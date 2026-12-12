@@ -44,10 +44,7 @@ For the current beginner tomato prototype, use the next day as the first decisio
 
 ## What Still Needs To Be Chosen
 
-- One exact drip tape specification instead of the current assumed example flow rate
-- One canonical tomato bed setup such as raised bed or small field row
-- Whether the first build should log only daily sensor values or also store each runtime event and rainfall adjustment
-- Whether a second deeper sensor should become part of the first hardware version or remain a later upgrade
+All inputs this page flagged as open are now decided; see [wiki/INDEX.md](../INDEX.md) for the current state of the full decision set.
 
 ## Evidence Used
 

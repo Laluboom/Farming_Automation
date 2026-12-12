@@ -42,10 +42,7 @@ For the current beginner outdoor tomato prototype, choose a 10 mil drip tape wal
 
 ## What Still Needs To Be Chosen
 
-- One canonical tomato bed layout such as raised bed or flat field row
-- Whether the first hardware build should log only daily sensor readings or also each irrigation runtime and rainfall adjustment
-- Whether a second deeper sensor should remain a later upgrade or become part of version one
-- Whether the rain-delay rule should use one exact forecast threshold such as a minimum predicted rainfall amount
+All inputs this page flagged as open are now decided; see [wiki/INDEX.md](../INDEX.md) for the current state of the full decision set.
 
 ## Evidence Used
 
